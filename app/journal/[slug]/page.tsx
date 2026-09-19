@@ -47,7 +47,7 @@ export default async function JournalPostPage({
   const more = journalPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
-    <div className="pt-28 md:pt-36">
+    <div className="pt-10 md:pt-14">
       <div className="mx-auto max-w-[760px] px-6 md:px-10">
         <Link
           href="/journal"

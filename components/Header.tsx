@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Image from "@/components/Image";
 import { collections } from "@/lib/rugs";
 
 const navLinks = [
@@ -17,14 +18,18 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-50 text-white">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/35 to-transparent" />
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-6 md:px-10">
+    <header className="relative z-50 bg-[#c5b8a8] text-ink">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 md:px-10">
         <Link href="/" className="leading-none">
-          <div className="font-serif text-xl tracking-widest-xl md:text-2xl">
-            SUNDUS
-          </div>
-          <div className="mt-1 text-[9px] tracking-[0.25em] text-white/70 md:text-[10px]">
+          <Image
+            src="/images/sundus-logo.png"
+            alt="SUNDUS"
+            width={1224}
+            height={194}
+            priority
+            className="h-9 w-auto md:h-11"
+          />
+          <div className="mt-1.5 text-[9px] tracking-[0.25em] text-ink/70 md:text-[10px]">
             COLLECTIBLE RUGS &amp; INTERIORS
           </div>
         </Link>
@@ -37,7 +42,7 @@ export default function Header() {
           >
             <Link
               href="/collections"
-              className="flex items-center gap-1 uppercase hover:text-white/70"
+              className="flex items-center gap-1 uppercase hover:text-ink/60"
             >
               Collections
               <svg width="9" height="6" viewBox="0 0 9 6" fill="none">
@@ -49,12 +54,12 @@ export default function Header() {
               </svg>
             </Link>
             {collectionsOpen && (
-              <div className="absolute left-0 top-full w-56 border border-white/15 bg-ink/95 py-2 text-white backdrop-blur-sm">
+              <div className="absolute left-0 top-full w-56 border border-ink/15 bg-[#c5b8a8] py-2 text-ink shadow-md">
                 {collections.map((c) => (
                   <Link
                     key={c.slug}
                     href={`/collections#${c.slug}`}
-                    className="block px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] hover:bg-white/10"
+                    className="block px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] hover:bg-ink/10"
                   >
                     {c.name}
                   </Link>
@@ -66,7 +71,7 @@ export default function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className="uppercase hover:text-white/70"
+              className="uppercase hover:text-ink/60"
             >
               {l.label}
             </Link>
@@ -76,7 +81,7 @@ export default function Header() {
         <div className="hidden lg:block">
           <Link
             href="/contact"
-            className="border border-white/70 px-6 py-2.5 text-[11px] uppercase tracking-[0.15em] transition hover:bg-white hover:text-ink"
+            className="border border-ink/70 px-6 py-2.5 text-[11px] uppercase tracking-[0.15em] transition hover:bg-ink hover:text-white"
           >
             Inquiry
           </Link>
@@ -96,8 +101,8 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="bg-ink px-6 pb-6 text-white lg:hidden">
-          <div className="flex flex-col gap-4 pt-2 text-[12px] uppercase tracking-[0.15em]">
+        <div className="border-t border-ink/15 bg-[#c5b8a8] px-6 pb-6 text-ink lg:hidden">
+          <div className="flex flex-col gap-4 pt-4 text-[12px] uppercase tracking-[0.15em]">
             <Link href="/collections" onClick={() => setMobileOpen(false)}>
               Collections
             </Link>
@@ -109,7 +114,7 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="w-fit border border-white/70 px-6 py-2.5"
+              className="w-fit border border-ink/70 px-6 py-2.5"
             >
               Inquiry
             </Link>

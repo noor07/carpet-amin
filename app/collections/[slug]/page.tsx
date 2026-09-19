@@ -115,7 +115,7 @@ export default async function RugDetailPage({
   };
 
   return (
-    <div className="pt-28 md:pt-36">
+    <div className="pt-10 md:pt-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
