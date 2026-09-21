@@ -69,11 +69,35 @@ export default async function JournalPostPage({
         </div>
 
         <div className="mt-10 space-y-5">
-          {post.content.map((p, i) => (
-            <p key={i} className="text-[15px] leading-relaxed text-muted">
-              {p}
-            </p>
-          ))}
+          {post.content.map((block, i) => {
+            if (typeof block === "string") {
+              return (
+                <p key={i} className="text-[15px] leading-relaxed text-muted">
+                  {block}
+                </p>
+              );
+            }
+            if ("heading" in block) {
+              return (
+                <h2 key={i} className="!mt-10 font-serif text-2xl">
+                  {block.heading}
+                </h2>
+              );
+            }
+            return (
+              <div key={i} className="flex flex-wrap gap-3 pt-1">
+                {block.links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="border border-line px-4 py-2.5 text-[12px] uppercase tracking-[0.1em] hover:border-ink"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            );
+          })}
         </div>
 
         {post.ctaHref && post.ctaLabel && (
