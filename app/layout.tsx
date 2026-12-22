@@ -52,7 +52,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "SUNDUS",
   url: `${siteUrl}${basePath}/`,
-  logo: `${siteUrl}${basePath}/images/interiors/hero-interior.jpg`,
+  logo: `${siteUrl}${basePath}/images/sundus-logo.png`,
   description,
   email: "info@houseofsundus.com",
   address: {

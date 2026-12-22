@@ -2,16 +2,38 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import Image from "@/components/Image";
+import Logo from "@/components/Logo";
 import { collections } from "@/lib/rugs";
 
 const navLinks = [
-  { href: "/about", label: "About" },
   { href: "/trade", label: "Trade" },
   { href: "/rug-placement-studio", label: "Placement Studio" },
   { href: "/journal", label: "Journal" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
+
+const instagramUrl = "https://www.instagram.com/houseofsundus/";
+const email = "info@houseofsundus.com";
+
+function InstagramIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <rect x="3" y="5.5" width="18" height="13" rx="1.5" />
+      <path d="M3.5 6.5L12 13l8.5-6.5" />
+    </svg>
+  );
+}
 
 export default function Header() {
   const [collectionsOpen, setCollectionsOpen] = useState(false);
@@ -20,21 +42,11 @@ export default function Header() {
   return (
     <header className="relative z-50 bg-[#c5b8a8] text-ink">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 md:px-10">
-        <Link href="/" className="leading-none">
-          <Image
-            src="/images/sundus-logo.png"
-            alt="SUNDUS"
-            width={1224}
-            height={194}
-            priority
-            className="h-9 w-auto md:h-11"
-          />
-          <div className="mt-1.5 text-[9px] tracking-[0.25em] text-ink/70 md:text-[10px]">
-            COLLECTIBLE RUGS &amp; INTERIORS
-          </div>
+        <Link href="/" className="shrink-0 leading-none">
+          <Logo priority className="h-12 w-auto md:h-14 lg:h-11 xl:h-16" />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-[12px] tracking-[0.15em] lg:flex">
+        <nav className="hidden items-center gap-4 whitespace-nowrap text-[12px] tracking-[0.15em] lg:flex xl:gap-6">
           <div
             className="relative"
             onMouseEnter={() => setCollectionsOpen(true)}
@@ -78,10 +90,26 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-4 lg:flex xl:gap-5">
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SUNDUS on Instagram"
+            className="hover:text-ink/60"
+          >
+            <InstagramIcon />
+          </a>
+          <a
+            href={`mailto:${email}`}
+            aria-label={`Email ${email}`}
+            className="hover:text-ink/60"
+          >
+            <MailIcon />
+          </a>
           <Link
             href="/contact"
-            className="border border-ink/70 px-6 py-2.5 text-[11px] uppercase tracking-[0.15em] transition hover:bg-ink hover:text-white"
+            className="whitespace-nowrap border border-ink/70 px-4 py-2.5 text-[11px] uppercase tracking-[0.15em] transition hover:bg-ink hover:text-white xl:px-6"
           >
             Inquiry
           </Link>
@@ -111,6 +139,21 @@ export default function Header() {
                 {l.label}
               </Link>
             ))}
+            <div className="flex items-center gap-5 pt-1">
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2"
+              >
+                <InstagramIcon />
+                Instagram
+              </a>
+              <a href={`mailto:${email}`} className="flex items-center gap-2">
+                <MailIcon />
+                Email
+              </a>
+            </div>
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}

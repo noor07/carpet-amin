@@ -30,8 +30,8 @@ export default function PressPage() {
             </h2>
             <div className="mt-4 h-px w-10 bg-ink/40" />
             <p className="mt-5 text-[14px] leading-relaxed text-muted">
-              SUNDUS is a collectible hand-knotted rug studio founded by Syed
-              Aminuddin, designed in Florida, USA and handcrafted by artisans
+              SUNDUS is a collectible hand-knotted rug studio founded by
+              Aminuddin Syed, designed in Florida, USA and handcrafted by artisans
               in Bhadohi, India. The collection explores the relationship
               between material, memory, erosion, and heritage — treating each
               rug as a textile object rather than a decorative furnishing.
@@ -52,7 +52,7 @@ export default function PressPage() {
           <div className="relative aspect-[4/5] w-full overflow-hidden grayscale">
             <Image
               src="/images/interiors/founder-portrait.jpg"
-              alt="Syed Aminuddin, Founder of SUNDUS"
+              alt="Aminuddin Syed, Founder of House of Sundus"
               fill
               className="object-cover"
             />

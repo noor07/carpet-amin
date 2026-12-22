@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
@@ -7,11 +8,10 @@ export default function Footer() {
       <div className="mx-auto max-w-[1400px] px-6 py-14 md:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
           <div>
-            <div className="font-serif text-lg tracking-widest-xl">SUNDUS</div>
-            <p className="mt-3 text-[13px] leading-relaxed text-muted">
-              Collectible Rugs &amp; Interiors
-            </p>
-            <p className="mt-4 text-[13px] leading-relaxed text-muted">
+            <Link href="/" className="inline-block">
+              <Logo className="h-auto w-56 md:w-64" />
+            </Link>
+            <p className="mt-5 text-[13px] leading-relaxed text-muted">
               Designed in Florida, USA.
               <br />
               Handcrafted in Bhadohi, India.

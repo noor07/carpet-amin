@@ -133,20 +133,20 @@ export default function AboutPage() {
           <div className="relative aspect-[4/5] w-full overflow-hidden grayscale">
             <Image
               src="/images/interiors/founder-portrait.jpg"
-              alt="Syed Aminuddin, Founder of SUNDUS"
+              alt="Aminuddin Syed, Founder of House of Sundus"
               fill
               className="object-cover"
             />
           </div>
           <div className="flex flex-col justify-center">
-            <h3 className="font-serif text-2xl">Syed Aminuddin</h3>
+            <h3 className="font-serif text-2xl">Aminuddin Syed</h3>
             <div className="mt-1 text-[11px] uppercase tracking-[0.15em] text-muted">
-              Founder, SUNDUS
+              Founder, House of Sundus
             </div>
             <p className="mt-5 text-[14px] leading-relaxed text-muted">
-              Growing up in India, surrounded by art, architecture, and
-              craft, I developed a deep fascination with materials and the
-              stories they carry.
+              Growing up in India, rooted deeply in culture, surrounded by
+              art, architecture, and craft, I developed a deep fascination
+              with handmade goods, and the stories they carry.
             </p>
             <p className="mt-4 text-[14px] leading-relaxed text-muted">
               Years of living in Australia and the USA as an artist and
@@ -158,9 +158,9 @@ export default function AboutPage() {
               a common thread that comes from time, erosion, and human touch.
             </p>
             <p className="mt-4 text-[14px] leading-relaxed text-muted">
-              SUNDUS is my way of bridging contemporary design with the
-              generational craftsmanship of Bhadohi, creating rugs that are
-              not just made, but remembered.
+              House of SUNDUS is my way of bridging contemporary design with
+              the generational craftsmanship of Bhadohi, India, creating rugs
+              that are not just made, but remembered.
             </p>
           </div>
         </div>

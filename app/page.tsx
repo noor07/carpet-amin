@@ -16,8 +16,10 @@ export default function Home() {
   return (
     <>
       <Hero
-        image="/images/interiors/hero-interior.jpg"
+        image="/images/craft/traditional-loom.jpg"
+        imagePosition="35% 82%"
         title="SUNDUS"
+        showLogo
         subtitle="Woven through material, hand, and time."
         description={
           <>
@@ -220,7 +222,7 @@ export default function Home() {
               text: "Every design begins with research—landscape, texture, history, memory—transformed into form.",
               cta: "Our Process",
               href: "/about#process",
-              image: "/images/craft/traditional-loom.jpg",
+              image: "/images/craft/hand-knotting-macro.jpg",
             },
             {
               title: "Made to Last",
